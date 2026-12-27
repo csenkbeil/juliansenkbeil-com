@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <!-- A small excavator and a striped timber barricade. -->
+  <path fill="#91ac8d" d="M400 0 371 26 359 82 333 98 323 172 370 211 400 202Z"/>
+  <path fill="#688f78" d="M400 0 380 90 376 168 400 203Z"/>
+  <path fill="#6b6953" d="M377 237 383 123 369 85 386 109 395 68 388 239Z"/>
+  <path fill="#6f997c" d="M295 236 304 167 335 141 370 164 377 190 400 178V253Z"/>
+  <path fill="#527b67" d="M313 245 348 193 372 208 400 187V253Z"/>
+  <path fill="#bdc6b7" d="M103 253 270 232 400 255V275L234 291 105 278 22 277Z"/>
+  <path fill="#e7b77e" d="M0 266 29 249 47 225 86 216 104 235 130 242 154 255 166 271Z"/>
+  <path fill="#d39c60" d="M14 260 46 236 61 222 86 216 76 228 57 233 45 251Z"/>
+  <path fill="#bf8956" d="M66 258 97 233 103 247 124 251 149 267 63 267Z"/>
+  <g stroke-linejoin="bevel">
+    <path d="M202 185 153 102 91 69" stroke="#b5742d" stroke-width="24" fill="none"/>
+    <path d="M201 177 153 98 92 64 69 180" stroke="#f5b332" stroke-width="20" fill="none"/>
+    <path d="M76 81 58 165M111 62 157 87" fill="none" stroke="#364f60" stroke-width="5"/>
+    <path d="M77 76 65 130M110 61 142 78" fill="none" stroke="#e29530" stroke-width="10"/>
+    <path d="M89 76 152 108 170 137" stroke="#ffd261" stroke-width="5" fill="none"/>
+  </g>
+  <path fill="#344d62" d="M63 165 79 171 81 197 109 217 87 223 61 210 54 193Z"/>
+  <path fill="#52697a" d="M63 165 70 171 67 194 87 216 72 211 59 196Z"/>
+  <circle cx="92" cy="64" r="6" fill="#536574"/>
+  <circle cx="70" cy="174" r="5" fill="#f1b034"/>
+  <path fill="#2a4151" d="M176 215H310L328 229 331 247 317 263H177L158 252 157 233Z"/>
+  <rect x="156" y="220" width="161" height="46" rx="23" fill="#354c5a"/>
+  <rect x="162" y="226" width="149" height="33" rx="16" fill="#223848"/>
+  <path stroke="#586c72" stroke-width="16" stroke-linecap="round" d="M179 242H294"/>
+  <g fill="#d89631">
+    <circle cx="179" cy="242" r="12"/><circle cx="294" cy="242" r="12"/>
+  </g>
+  <path fill="#243e51" d="M185 187V150L202 100H271V196Z"/>
+  <path fill="#a4ccda" d="M192 149 207 108H225V165H192ZM232 108H260V165H232Z"/>
+  <path fill="#7ba9bc" d="M192 149 225 119V165H192ZM232 148 260 121V165H232Z"/>
+  <path fill="#456478" d="M249 136H260V165H233V158H249Z"/>
+  <path fill="#fabb38" d="M194 94H274V105H194ZM177 166H262V112H273V154H318L339 171V207H180Z"/>
+  <path fill="#e19a2c" d="M273 154H322L339 171H272ZM316 172H339V206H316Z"/>
+  <path fill="#ffd06a" d="M174 182H313V202H174Z"/>
+  <path fill="#b87829" d="M174 202H339V211H174Z"/>
+  <path fill="#31485a" d="M277 167H305V171H277ZM277 175H305V179H277ZM277 183H305V187H277ZM297 155V131H305V155Z"/>
+  <path fill="#e76e38" d="M234 94V84L239 80H244L248 84V94Z"/>
+  <path fill="#687474" d="M229 91H253V95H229Z"/>
+  <path fill="#87978d" d="M27 275H45L51 281H21ZM123 279H140L149 284H115ZM67 286H78L81 290H61Z"/>
+  <path fill="#785744" d="M271 240 262 293H272L278 264 287 293H296L283 240ZM362 240 350 293H360L369 264 375 293H386L374 240Z"/>
+  <path fill="#f9f7e9" d="M250 229H398V250H250ZM250 256H398V275H250Z"/>
+  <path fill="#e6673d" d="M250 229H268L255 250H250ZM287 229H308L295 250H274ZM327 229H348L335 250H314ZM367 229H388L375 250H354ZM250 256H268L255 275H250ZM287 256H308L295 275H274ZM327 256H348L335 275H314ZM367 256H388L375 275H354Z"/>
+  <path fill="#435564" d="M176 285H209L213 291H171Z"/>
+  <path fill="#eb7035" d="M180 285 190 248H195L205 285Z"/>
+  <path fill="#fffbea" d="M184 271 187 260H198L201 271Z"/>
+</svg>
