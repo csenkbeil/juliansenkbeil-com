@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle fill="#3b3023" opacity=".32" r=".95" cx="3" cy="3"/></pattern>
+    <pattern id="keys" width="20" height="17" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="17" height="14" rx="3" fill="#bba785" stroke="#173654" stroke-width="2"/>
+      <rect x="1" y=".8" width="16" height="10" rx="2.5" fill="#fff8e5" stroke="#173654" stroke-width="1.6"/>
+    </pattern>
+    <path id="spark" d="M0-20Q2-2 15 0 2 2 0 20-2 2-15 0-2-2 0-20Z"/>
+    <path id="vent" d="M0 0v37"/>
+  </defs>
+  <g stroke="#173654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M55 361 210 275 554 323 546 364 367 459 81 408Z" fill="#8fb5ce" stroke="none" opacity=".5"/>
+    <path d="M174 320C6 375 3 172 110 208c58 20-4 75-51 30M386 80C530-44 596 146 517 166c-55 15-25-71 44-52" stroke-dasharray="6 9" stroke-width="2.5" stroke="#77a1c1"/>
+    <path d="M261 320C169 327 99 263 72 304s68 73 147 62M442 289c49-10 108-14 108 15s-80 6-85 43" stroke-width="6"/>
+    <!-- The enclosure and its recessed foot -->
+    <g transform="matrix(1 .13 0 1 143 79)">
+      <path fill="#38342c" d="M17 251v26l238 1 88-55v-28Z"/>
+      <path fill="#f8fbff" d="M0 22Q0 7 16-2l72-43q7-4 21-4h222q23 0 23 22v215q0 16-14 25l-73 47-24-17Z"/>
+      <path fill="#99b6ce" d="m263 4 82-49q9 6 9 18v215q0 16-14 25l-73 47Z"/>
+      <path d="M270 164 354 61v127q0 16-14 25l-73 47Z" fill="url(#dots)" stroke="none"/>
+      <path d="m281-6 0 242" stroke-width="2.6"/>
+      <rect width="270" height="264" rx="20" fill="#e7f2fb"/>
+      <path d="M8 184V21Q8 8 22 8h221" stroke="#fff9eb" stroke-width="7"/>
+      <path d="M5 243q1 16 18 16h222q20 0 20-18V23" stroke="#a4c4da" stroke-width="6"/>
+      <g stroke-width="5">
+        <use xlink:href="#vent" x="294" y="14"/><use xlink:href="#vent" x="303" y="9"/>
+        <use xlink:href="#vent" x="312" y="4"/><use xlink:href="#vent" x="321" y="-1"/>
+        <use xlink:href="#vent" x="330" y="-6"/><use xlink:href="#vent" x="339" y="-11"/>
+        <path d="m298 201 39-25m-39 14 39-25m-39 14 39-25m-39 14 39-25"/>
+      </g>
+      <rect x="19" y="19" width="232" height="174" rx="24" fill="#a6c5db"/>
+      <path d="M37 181q-9-4-9-18V52q0-23 20-24h174q14 0 19 12" stroke="#749abb" stroke-width="5"/>
+      <path d="M227 186H48l-13-6 28-14 144-7 34 15q-4 12-14 12" fill="#fff9e9" stroke="none"/>
+      <path d="M54 37q80-6 162 0 18 1 19 21 5 50 0 95-2 19-20 20-80 5-161-1-17-1-19-19-5-45 0-96 1-18 19-20Z" fill="#142e4b"/>
+      <path d="M43 121q-2-44 1-64 1-11 12-12 52-3 103-2" stroke="#3a5c7a" stroke-width="5"/>
+      <g stroke-width="7">
+        <path d="m59 66 11 9-11 9m21 0h16" stroke="#86c8ff"/>
+        <path d="M61 107h29m-12 35h36" stroke="#94c9f6"/>
+        <path d="M102 107h56m-40 18h20m-10 17h45" stroke="#fff0c8"/>
+        <path d="M78 125h27m46 0h40" stroke="#9dc4bc"/>
+      </g>
+      <path d="M181 60h12v6h6v-6h12v6h6v12h-6v6h-6v6h-6v6h-6v-6h-6v-6h-6v-6h-6V66h6Z" stroke="none" fill="#80bdfa"/>
+      <rect x="25" y="213" width="27" height="25" rx="5" fill="#82b7e6" stroke-width="3"/>
+      <path d="M38 219v5m-5-2a7 7 0 1 0 11 0" stroke-width="2.6"/>
+      <rect x="124" y="212" width="121" height="9" rx="4" fill="#3f3b32" stroke-width="3"/>
+      <path d="M213 233h22" stroke-width="5"/>
+      <circle cx="66" cy="226" r="3.4" fill="#173654" stroke="none"/>
+    </g>
+    <!-- Keyboard and mouse -->
+    <path d="M110 331 378 367l1 15-80 61q-5 4-15 2L33 411q-9-1-9-10v-10Z" fill="#9fbcd4"/>
+    <path d="M106 328q4-3 12-2l251 34q15 2 6 10l-75 58q-5 5-15 3L33 397q-14-2-5-10Z" fill="#e3f1fd"/>
+    <g transform="matrix(1 .135 -.99 .76 116 334)">
+      <rect width="240" height="68" fill="url(#keys)" stroke="none"/>
+      <rect x="60" y="52" width="117" height="14" rx="3" fill="#c5b28e" stroke-width="2"/>
+      <rect x="60" y="51" width="117" height="10" rx="3" fill="#fff8e5" stroke-width="2"/>
+      <path d="M1 1h17v11H1zm201 34h36v12h-36Z" stroke-width="2" fill="#ff782b"/>
+    </g>
+    <path d="M479 342q28 7 18 34-7 18-42 36-17 8-40-1-25-12-10-33l34-30q14-12 40-6Z" fill="#c4ad87"/>
+    <path d="M479 342q24 10 5 27l-35 27q-17 14-39 4-17-9-5-22l34-30q14-12 40-6Z" fill="#f7eacf"/>
+    <path d="m430 357 44 19m-21-10 24-23" stroke-width="3"/>
+    <path d="m460 360 10-8" stroke-width="6"/>
+    <!-- Floating code key -->
+    <g transform="rotate(-12 124 138)">
+      <rect x="70" y="101" width="106" height="81" rx="17" fill="#173654"/>
+      <rect x="66" y="94" width="106" height="81" rx="17" fill="#94bfe6"/>
+      <path d="M75 115q0-12 13-12h61" stroke="#daefff" stroke-width="4"/>
+      <path d="m102 123-14 12 14 12m34-24 14 12-14 12m-11-31-12 38" stroke-width="6"/>
+    </g>
+    <use xlink:href="#spark" x="529" y="207" fill="#70a9e2"/>
+    <use xlink:href="#spark" transform="translate(561 240) scale(.6)" fill="#fff5d9"/>
+    <use xlink:href="#spark" transform="translate(200 42) scale(.7)" fill="#70a9e2"/>
+    <path d="m72 79-9-18m-4 32L39 83m45-15-1-14m427 329 17-4m-22 16 18 9" stroke="#4488bc" stroke-width="5"/>
+  </g>
+</svg>

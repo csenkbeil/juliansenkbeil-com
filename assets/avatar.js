@@ -1,7 +1,8 @@
 // Orthographic character rig. Coordinates are in model space, with +z toward the viewer.
 (() => {
   const canvas = document.querySelector('.portrait canvas');
-  const ctx = canvas.getContext('2d');
+  const badge = document.querySelector('.avatar canvas');
+  let ctx = (canvas || badge).getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI } = Math;
   const skin = ['#f2ad76', '#f8bc86', '#e69a68'];
@@ -58,6 +59,10 @@
       [187, side * 17 + shift, 20, 19], [220, side * 19 + shift, 19, 19],
       [281, side * 26 + shift * .45, 15, 15, 4], [348, ankle, 13, 12]
     ]);
+    shoe(side, ankle);
+  }
+
+  function shoe(side, ankle) {
     solid(skin, [[344, ankle, 9, 9], [367, ankle, 9, 9]]);
     solid(['#dfcfaf','#ebdbba','#c8b895'], [
       [341, ankle, 14.3, 13], [352, ankle, 14, 13], [354, ankle, 12, 11]
@@ -104,6 +109,11 @@
     ctx.translate(-66, 123);
     ctx.rotate(-.15 + .27 * sin(t) * energy);
     solid(skin, [[-39,0,6,6],[-8,0,9,9],[1,0,8,8],[5,0,5,6]], .12);
+    waveHand(t, energy);
+    ctx.restore();
+  }
+
+  function waveHand(t, energy, accent = "#e6a22c") {
     ctx.translate(0, -37);
     ctx.rotate(.16 * sin(t - .65) * energy);
     const turn = .22 * sin(t + .4);
@@ -117,16 +127,23 @@
     solid(skin, [[-17,0,8,4],[-12,0,10,5],[-5,1,9,5],[2,0,6,6]], turn);
     if (energy > .15) {
       ctx.globalAlpha = energy;
-      line('#e6a22c', 4, [[-25,-26],[-34,-35]]);
-      line('#e6a22c', 4, [[-28,-12],[-41,-14]]);
+      line(accent, 4, [[-25,-26],[-34,-35]]);
+      line(accent, 4, [[-28,-12],[-41,-14]]);
     }
     ctx.restore();
   }
 
   function draw(time) {
-    ctx.setTransform(canvas.width / 320, 0, 0, canvas.height / 400, 0, 0);
-    ctx.clearRect(0, 0, 320, 400);
-    ctx.translate(160, 3);
+    if (!canvas) {
+      const scale = badge.width / 112;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.clearRect(0, 0, 112, 112);
+      ctx.translate(56, 0);
+    } else {
+      ctx.setTransform(canvas.width / 320, 0, 0, canvas.height / 400, 0, 0);
+      ctx.clearRect(0, 0, 320, 400);
+      ctx.translate(160, 3);
+    }
     const sway = sin(time * 1.45), shift = sway * 4;
     const phase = time * 7.8;
     const energy = Math.min(1, Math.max(0, .62 + 1.1 * cos(time * 1.65 - 1)));
@@ -144,7 +161,12 @@
     line('#dd8e61', 1.1, [[6,109],[5,117]]);
     solid(blue, [[43,5,13,13],[47,5,14,14],[59,5,13,13]]);
     ctx.restore();
-    wavingArm(phase, energy);
+    if (canvas) wavingArm(phase, energy);
+    torso();
+    head(.29 + .14 * sin(time * 1.45 + .55), -.06 + .04 * sway);
+  }
+
+  function torso() {
     solid(blue, [[85,0,26,19],[183,0,37,20],[197,0,37,21],[201,0,32,19]]);
     solid(navy, [[74,0,21,18],[79,0,26,20],[94,0,30,22]]);
     solid(skin, [[56,0,11,11],[83,0,11,12],[99,0,5,7]]);
@@ -162,9 +184,22 @@
       ctx.arc(.8,y,1.9,0,2*PI);
       ctx.fill();
     }
-    head(.29 + .14 * sin(time * 1.45 + .55), -.06 + .04 * sway);
   }
 
+  // A stationary crop of the original model for the navigation badge.
+  if (!canvas) {
+    draw(0);
+    const companion = document.querySelector(".companion canvas");
+    if (companion) {
+      ctx = companion.getContext("2d");
+      startCompanion(companion, { ctx, line, solid, skin, cream, blue, head, torso, shoe, waveHand });
+    }
+    return;
+  }
+  if (badge) {
+    draw(0);
+    badge.getContext("2d").drawImage(canvas, 208, 6, 224, 224, 0, 0, 240, 240);
+  }
   let frame, last = -Infinity;
   function animate(now) {
     if (now - last >= 1000 / 30 - 1) {

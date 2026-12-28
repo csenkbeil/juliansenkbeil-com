@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title>404 — Page Not Found | Julian Senkbeil</title>
+  <meta name="description" content="Page not found. Return to Julian Senkbeil's website.">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/favicon.svg">
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("/assets/dm-sans.woff2") format("woff2");
+      font-weight: 100 1000;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #1e3450;
+      background: #faf9f4;
+      font-family: "DM Sans", system-ui, sans-serif;
+    }
+    main {
+      isolation: isolate;
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 5vh 0 15vh;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(180deg, #eef5f6 0%, #f8faf7 36%, #fdfbf5 78%);
+    }
+    .welcome { width: 100%; }
+    .portrait {
+      position: relative;
+      height: clamp(14rem, min(44svh, 35vw), 32rem);
+      aspect-ratio: 4 / 5;
+      margin: 0 auto clamp(1rem, 2.8vh, 2rem);
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 24%;
+      width: 56%;
+      height: 4%;
+      border-radius: 50%;
+      background: #e2e6e1;
+    }
+    canvas { position: relative; display: block; width: 100%; height: 100%; }
+    h1 {
+      margin: 0 auto;
+      font-size: clamp(2rem, min(4.3vw, 7.8svh), 5rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    h1 span { display: block; }
+    p {
+      margin: clamp(1rem, 2.5vh, 1.8rem) 0 0;
+      color: #566779;
+      font-size: clamp(1.075rem, 1.65vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    .scenery, .scenery img, .sky { position: absolute; pointer-events: none; }
+    .scenery { inset: 0; z-index: -1; }
+    .sky { top: 0; left: 0; width: 100%; height: 60%; }
+    .town { width: 100%; height: 33%; bottom: 0; left: 0; }
+    .crane { left: -1%; bottom: 3%; width: min(27vw, 55svh); }
+    .digger { right: -1%; bottom: 1.2%; width: min(28vw, 52svh); }
+    @media (max-aspect-ratio: 11/10), (max-width: 760px) {
+      main {
+        --crane-width: min(40vw, 24svh);
+        /* Reserve the crane's full 400 × 510 viewBox below the message. */
+        padding: 5svh 0 calc(var(--crane-width) * 1.275 + 3svh);
+      }
+      .portrait { height: clamp(12rem, 35svh, 29rem); }
+      h1 { font-size: clamp(1.8rem, 6.8vw, 3.5rem); }
+      p { font-size: clamp(1rem, 3vw, 1.375rem); }
+      .crane { width: var(--crane-width); bottom: 1.7%; }
+      .digger { width: min(42vw, 34svh); }
+      .town { height: 22%; width: 150%; left: -25%; }
+      .sky { height: 48%; width: 130%; left: -15%; }
+    }
+    @media (max-width: 540px) {
+      h1 { font-size: clamp(1.65rem, 7.95vw, 2.6rem); }
+      h1 span { font-size: .88em; }
+      .portrait { margin-bottom: 1rem; }
+      p { margin-top: .9rem; }
+      .sky { width: 160%; left: -30%; }
+    }
+    @media (max-height: 540px) and (orientation: landscape) {
+      main { padding: 1rem 0 2.5rem; }
+      .portrait { height: 46svh; margin-bottom: .6rem; }
+      h1 { font-size: min(4.5vw, 8svh); }
+      p { font-size: 1rem; margin-top: .65rem; }
+      .crane, .digger { width: 24vw; }
+      .sky { width: 100%; left: 0; }
+    }
+    h1 span { display: inline; color: #ce540d; font-size: inherit; }
+    p { max-width: min(44vw, 38ch); margin-inline: auto; text-wrap: balance; }
+    a {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .85rem 1.4rem;
+      border-radius: 12px;
+      background: #ff812d;
+      color: #242523;
+      text-decoration: none;
+      font-weight: 750;
+      box-shadow: 0 3px 0 #c35914;
+    }
+    a:hover { background: #ff9a53; }
+    a:focus-visible { outline: 3px solid #1e3450; outline-offset: 5px; }
+    @media (max-aspect-ratio: 11/10), (max-width: 760px) {
+      p { max-width: min(90%, 40ch); }
+    }
+    @media (max-height: 540px) and (orientation: landscape) {
+      p { max-width: 48%; }
+      a { margin-top: .75rem; padding-block: .6rem; }
+    }
+  </style>
+  <script defer src="/assets/avatar.js"></script>
+</head>
+<body>
+  <main>
+    <div class="scenery" aria-hidden="true">
+      <svg class="sky" viewBox="0 0 1440 540" fill="none" preserveAspectRatio="none">
+        <g fill="#fff" opacity=".87">
+          <path d="M-40 178h331l-44-9-12-17-27-6-27-37-35-10-30 7-28 31-25 3-21 24-55 5z"/>
+          <path d="M319 277h164l-16-6-20-2-14-12-13-2-19-20-28 5-18 20-17 3z"/>
+          <path d="M988 177h269l-32-7-16-14-32-3-22-26-34-9-33 10-22 27-45 6z"/>
+          <path d="M1239 355h240v-74l-38-18-46 9-24 34-37-1-29 28-45 10z"/>
+        </g>
+        <g fill="#769298">
+          <path d="M323 134q15 0 22 7 4-10 19-15-11 8-17 21l-3 1q-7-9-21-14Z"/>
+          <path d="M371 104q10-2 16 3 5-7 15-9-8 5-13 14h-2q-6-6-16-8Z"/>
+          <path d="M1100 287q15-3 24 4 7-10 22-11-14 6-20 17h-3q-8-8-23-10Z"/>
+          <path d="M1152 316q10-3 17 2 6-6 15-6-9 4-14 11h-2q-6-5-16-7Z"/>
+        </g>
+      </svg>
+      <img class="town" src="/assets/landscape.svg" alt="">
+      <img class="crane" src="/assets/crane.svg" alt="">
+      <img class="digger" src="/assets/digger.svg" alt="">
+    </div>
+    <div class="welcome">
+      <div class="portrait">
+        <canvas width="640" height="800" role="img" aria-label="A smiling young man in a navy puffer vest, cream trousers and blue sneakers waves hello."></canvas>
+      </div>
+      <h1><span>404</span> — Page Not Found</h1>
+      <p>Oops! It looks like you’ve wandered into an area that hasn’t been built yet.</p>
+      <a href="/">Back to Homepage</a>
+    </div>
+  </main>
+</body>
+</html>
+
