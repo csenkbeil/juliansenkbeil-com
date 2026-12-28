@@ -3,136 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f4">
-  <title>Julian Senkbeil | Under Construction</title>
-  <meta name="description" content="Welcome to Julian Senkbeil's website. Construction is still underway.">
+  <meta name="theme-color" content="#f9f7ef">
+  <title>Julian Senkbeil’s Website | Explore Programming</title>
+  <meta name="description" content="Explore programming, discover how code turns ideas into interactive projects and take a look back at the history of coding.">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    @font-face {
-      font-family: "DM Sans";
-      src: url("assets/dm-sans.woff2") format("woff2");
-      font-weight: 100 1000;
-      font-display: swap;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: #1e3450;
-      background: #faf9f4;
-      font-family: "DM Sans", system-ui, sans-serif;
-    }
-    main {
-      isolation: isolate;
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 5vh 0 15vh;
-      overflow: hidden;
-      text-align: center;
-      background: linear-gradient(180deg, #eef5f6 0%, #f8faf7 36%, #fdfbf5 78%);
-    }
-    .welcome { width: 100%; }
-    .portrait {
-      position: relative;
-      height: clamp(14rem, min(44svh, 35vw), 32rem);
-      aspect-ratio: 4 / 5;
-      margin: 0 auto clamp(1rem, 2.8vh, 2rem);
-    }
-    .portrait::before {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 24%;
-      width: 56%;
-      height: 4%;
-      border-radius: 50%;
-      background: #e2e6e1;
-    }
-    canvas { position: relative; display: block; width: 100%; height: 100%; }
-    h1 {
-      margin: 0 auto;
-      font-size: clamp(2rem, min(4.3vw, 7.8svh), 5rem);
-      font-weight: 800;
-      letter-spacing: -.055em;
-      line-height: 1.1;
-      text-wrap: balance;
-    }
-    h1 span { display: block; }
-    p {
-      margin: clamp(1rem, 2.5vh, 1.8rem) 0 0;
-      color: #566779;
-      font-size: clamp(1.075rem, 1.65vw, 1.65rem);
-      font-weight: 500;
-      letter-spacing: -.02em;
-    }
-    .scenery, .scenery img, .sky { position: absolute; pointer-events: none; }
-    .scenery { inset: 0; z-index: -1; }
-    .sky { top: 0; left: 0; width: 100%; height: 60%; }
-    .town { width: 100%; height: 33%; bottom: 0; left: 0; }
-    .crane { left: -1%; bottom: 3%; width: min(27vw, 55svh); }
-    .digger { right: -1%; bottom: 1.2%; width: min(28vw, 52svh); }
-    @media (max-aspect-ratio: 11/10), (max-width: 760px) {
-      main {
-        --crane-width: min(40vw, 24svh);
-        /* Reserve the crane's full 400 × 510 viewBox below the message. */
-        padding: 5svh 0 calc(var(--crane-width) * 1.275 + 3svh);
-      }
-      .portrait { height: clamp(12rem, 35svh, 29rem); }
-      h1 { font-size: clamp(1.8rem, 6.8vw, 3.5rem); }
-      p { font-size: clamp(1rem, 3vw, 1.375rem); }
-      .crane { width: var(--crane-width); bottom: 1.7%; }
-      .digger { width: min(42vw, 34svh); }
-      .town { height: 22%; width: 150%; left: -25%; }
-      .sky { height: 48%; width: 130%; left: -15%; }
-    }
-    @media (max-width: 540px) {
-      h1 { font-size: clamp(1.65rem, 7.95vw, 2.6rem); }
-      h1 span { font-size: .88em; }
-      .portrait { margin-bottom: 1rem; }
-      p { margin-top: .9rem; }
-      .sky { width: 160%; left: -30%; }
-    }
-    @media (max-height: 540px) and (orientation: landscape) {
-      main { padding: 1rem 0 2.5rem; }
-      .portrait { height: 46svh; margin-bottom: .6rem; }
-      h1 { font-size: min(4.5vw, 8svh); }
-      p { font-size: 1rem; margin-top: .65rem; }
-      .crane, .digger { width: 24vw; }
-      .sky { width: 100%; left: 0; }
-    }
-  </style>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/companion.js"></script>
   <script defer src="assets/avatar.js"></script>
+  <noscript><style>body[inert] { filter: none; } body[inert] main { display: none; }</style></noscript>
 </head>
-<body>
-  <main>
-    <div class="scenery" aria-hidden="true">
-      <svg class="sky" viewBox="0 0 1440 540" fill="none" preserveAspectRatio="none">
-        <g fill="#fff" opacity=".87">
-          <path d="M-40 178h331l-44-9-12-17-27-6-27-37-35-10-30 7-28 31-25 3-21 24-55 5z"/>
-          <path d="M319 277h164l-16-6-20-2-14-12-13-2-19-20-28 5-18 20-17 3z"/>
-          <path d="M988 177h269l-32-7-16-14-32-3-22-26-34-9-33 10-22 27-45 6z"/>
-          <path d="M1239 355h240v-74l-38-18-46 9-24 34-37-1-29 28-45 10z"/>
-        </g>
-        <g fill="#769298">
-          <path d="M323 134q15 0 22 7 4-10 19-15-11 8-17 21l-3 1q-7-9-21-14Z"/>
-          <path d="M371 104q10-2 16 3 5-7 15-9-8 5-13 14h-2q-6-6-16-8Z"/>
-          <path d="M1100 287q15-3 24 4 7-10 22-11-14 6-20 17h-3q-8-8-23-10Z"/>
-          <path d="M1152 316q10-3 17 2 6-6 15-6-9 4-14 11h-2q-6-5-16-7Z"/>
-        </g>
-      </svg>
-      <img class="town" src="assets/landscape.svg" alt="">
-      <img class="crane" src="assets/crane.svg" alt="">
-      <img class="digger" src="assets/digger.svg" alt="">
-    </div>
-    <div class="welcome">
-      <div class="portrait">
-        <canvas width="640" height="800" role="img" aria-label="A smiling young man in a navy puffer vest, cream trousers and blue sneakers waves hello."></canvas>
+<body data-page="home" inert>
+  <noscript>Please enable JavaScript to review and accept the Terms and Conditions.</noscript>
+  <main id="main" tabindex="-1">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="intro">
+        <h1 id="welcome-title"><small>Welcome to</small> Julian Senkbeil’s <span>Website</span></h1>
+        <p>Explore the world of programming and discover what you can create with code.</p>
       </div>
-      <h1><span>Welcome to</span> Julian Senkbeil's website</h1>
-      <p>Construction is still underway</p>
-    </div>
+      <div class="ground" aria-hidden="true"></div>
+      <button type="button" class="motion-button" aria-label="Pause animation" title="Pause animation">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/>
+          <path class="play" d="M5 3 17 10 5 17z"/>
+        </svg>
+      </button>
+      <div class="symbols" aria-hidden="true"><span>{ }</span><span>;</span><span>&lt;/&gt;</span><span>++</span></div>
+    </section>
+    <div class="dock" aria-hidden="true"></div>
+    <figure class="companion" aria-hidden="true">
+      <canvas width="640" height="920"></canvas>
+    </figure>
+
+    <nav class="reading destinations" aria-label="Explore examples">
+      <a href="404.html" class="destination">
+        <div>
+          <h2>Code Examples</h2>
+          <p>Explore how programs work, one idea at a time.</p>
+          <span data-icon="arrow">Coming soon</span>
+        </div>
+        <img src="assets/computer.svg" width="600" height="490" alt="">
+      </a>
+      <a href="404.html" class="destination games">
+        <div>
+          <h2>Game Code Examples</h2>
+          <p>See how code brings movement, controls and games to life.</p>
+          <span data-icon="arrow">Coming soon</span>
+        </div>
+        <img src="assets/controller.svg" width="490" height="300" alt="">
+      </a>
+    </nav>
+
+    <section class="reading section reveal">
+      <span class="eyebrow">The basics</span>
+      <h2>Explore programming</h2>
+      <div class="columns basics">
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="10" width="54" height="43" rx="6"/><path d="M6 22h52M13 16h1m6 0h1m-5 14 8 7-8 7m15 0h12"/></svg>
+          <h3>What is code?</h3>
+          <p>Code is a set of instructions a computer can follow. A single line might put a word on screen. A few more can make it move.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34a19 19 0 1 1 36 0c-3 7-9 8-9 15H23c0-7-6-8-9-15Z"/><path d="M25 55h14m-10 5h6M32 48V33m-7-7 7 7 7-7M6 7l4 5m48-5-4 5"/></svg>
+          <h3>Why learn it?</h3>
+          <p>You can break a big task into small steps and let the computer repeat them. Think of sorting a thousand photos by date in seconds.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="m17 14 39 22-17 3 10 15-9 5-10-16-10 13Z"/><path d="m12 5 2 4M4 16l7 1M5 30l6-5m16-14 5-6"/></svg>
+          <h3>What can you make?</h3>
+          <p>Build a website, a drawing tool or a game. Add a rule like “when the space bar is pressed, jump” and the person playing gets to shape what happens next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reading section history reveal">
+      <span class="eyebrow">A short timeline</span>
+      <h2>The history of coding</h2>
+      <div class="timeline">
+        <details class="reveal">
+          <summary>
+            <img src="assets/engine.svg" width="340" height="180" alt="">
+            <time>1843</time>
+            <span class="milestone">A program on paper<small>Ada Lovelace outlines a calculation for a mechanical computer.</small></span>
+          </summary>
+          <p>Ada Lovelace published a table of steps for calculating Bernoulli numbers on Charles Babbage’s proposed Analytical Engine. The machine was never finished, but her notes showed how a program could be planned before the hardware existed.</p>
+          <a class="inline-link" href="https://hsm.ox.ac.uk/node/2750441">History of Science Museum</a>
+        </details>
+        <details class="reveal">
+          <summary>
+            <img src="assets/fortran.svg" width="340" height="180" alt="">
+            <time>1957</time>
+            <span class="milestone">Writing in FORTRAN<small>A new language makes it easier to turn formulas into programs.</small></span>
+          </summary>
+          <p>At IBM, a team led by John Backus developed FORTRAN. Scientists could write a calculation much as they would on paper. A program called a compiler translated those expressions into instructions the computer could run.</p>
+          <a class="inline-link" href="https://www.computerhistory.org/timeline/1957/">Computer History Museum</a>
+        </details>
+        <details class="reveal">
+          <summary>
+            <img src="assets/web.svg" width="340" height="180" alt="">
+            <time>1989</time>
+            <span class="milestone">The birth of the Web<small>A proposal at CERN connects documents across computers.</small></span>
+          </summary>
+          <p>Tim Berners-Lee proposed a way for researchers at CERN to share information through linked documents. By the end of 1990, he had built a browser and a server. A reader could follow a link to a page stored on another computer.</p>
+          <a class="inline-link" href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/">CERN’s history of the Web</a>
+        </details>
+      </div>
+    </section>
   </main>
 </body>
 </html>
