@@ -195,8 +195,9 @@ function startCompanion(canvas, rig) {
     ctx.rotate(.019 * sway + .13 * lean - .045 * amount("shift") + .045 * facing);
     ctx.scale(1 - .23 * step, 1 + .009 * sin(2.45 * time) + .024 * amount("straighten") - .043 * sin(sit * PI));
     ctx.translate(0, -192);
-    const frontLeft = chin > 0 || pose.fold > 0 || sit > 0 || (moving && swing > 0);
-    const frontRight = pose.hair > 0 || pose.fold > 0 || sit > 0 || pose.pat > 0 || (moving && swing <= 0);
+    // Keep the screen-right arm in front throughout the return stride.
+    const frontLeft = moving ? walkDirection > 0 && swing > 0 : chin > 0 || pose.fold > 0 || sit > 0;
+    const frontRight = moving ? !frontLeft : pose.hair > 0 || pose.fold > 0 || sit > 0 || pose.pat > 0;
     if (!frontLeft) arm(-1, pose, -swing);
     if (!frontRight) arm(1, pose, -swing);
     torso();
