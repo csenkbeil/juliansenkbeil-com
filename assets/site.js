@@ -12,7 +12,7 @@
   };
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
   const links = { home: ["Home", "./"], about: ["About Me", "about.html"],
-    examples: ["Code Examples", "404.html"], games: ["Game Code Examples", "404.html"], terms: ["Terms and Conditions", "terms.html"] };
+    examples: ["Code Examples", "examples.html"], games: ["Game Code Examples", "404.html"], terms: ["Terms and Conditions", "terms.html"] };
   function link(id, prominent = false) {
     const [label, url] = links[id];
     return `<a href="${url}" ${id === page ? 'aria-current="page"' : ""}

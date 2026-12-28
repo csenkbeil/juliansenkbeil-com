@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7ef">
+  <title>Code Examples | Julian Senkbeil</title>
+  <meta name="description" content="Learn JavaScript with ten playable examples. Help pixel Julian jump, walk and explore a mountain trail, then complete a mini level.">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/examples.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/avatar.js"></script>
+  <script defer src="assets/pixel-art.js"></script>
+  <script defer src="assets/examples.js"></script>
+  <noscript><style>body[inert] { filter: none; } body[inert] main { display: none; }</style></noscript>
+</head>
+<body data-page="examples" inert>
+  <noscript>Please enable JavaScript to review the terms and try the examples.</noscript>
+  <main id="main" tabindex="-1">
+    <div class="technical">
+      <div class="wrap trail-intro">
+        <div>
+          <span class="eyebrow">Learn JavaScript</span>
+          <h1>Code <span>Examples</span></h1>
+          <p>Start with a jump. Learn a new skill in each of ten playable examples, then put them together in a mini level.</p>
+        </div>
+        <canvas id="trail-art" width="224" height="104" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="wrap course">
+      <div class="course-bar">
+        <nav class="lesson-map" aria-label="Jump to example"></nav>
+        <span class="progress" aria-live="polite"><span class="ring"></span><span id="progress-text">0 of 10 complete</span></span>
+      </div>
+      <div id="lessons"></div>
+    </div>
+  </main>
+</body>
+</html>
